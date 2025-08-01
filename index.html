@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fathalla</title>
+</head>
+<body>
+    <p class="p1">قبل ما نبدأ لازم تبقى عارف ان دي مجرد صفحة تعريفية بنظام المدرسة ومش 
+        هتغنيك نهائي عن التسجيل في موقع الوزارة ومتقلقش بياناتك في امان 
+    </p>
+    <form class="f">
+        <input class="name" placeholder="ادخل اسمك" required type="text">
+        <input class="phone" placeholder="ادخل رقم تليفونك" required type="tel">
+        <p class="boy">ولد</p>
+        <P class="girl">بنت</P>
+        <input class="cb" type="radio" name="gender">
+        <input class="cg" type="radio" name="gender">
+        <button type="button" onclick="next()" class="sub" >تقديم</button>
+    </form>
+    <script>
+        function next(){
+            let name = document.querySelector('.name').value;
+            let phone = document.querySelector('.phone').value;
+            const gender = document.querySelector('input[name="gender"]:checked');
+            if(!gender) {
+                alert('يرجى اختيار الجنس')
+                return;
+            }
+            if(name === ''){
+                alert('برجاء كتابة الاسم')
+                return;
+            }
+            if(phone === ''){
+                alert('يرجى كتابه رقم الهاتف')
+                return;
+            }
+            else{
+                window.location.href="hdi.html";
+            }
+        }
+    </script>
+    <style>
+        .sub{
+            text-align: center;
+            background-color: rgb(20, 87, 255);
+            color:aliceblue;
+            position: absolute;
+            left: 130px;
+            top: 295px;
+            padding: 10px;
+            margin: 30px;
+            width: 90px;
+            height: 10;
+            border-radius: 50px;
+        }
+        .sub:hover{
+            transition-duration: 2s;
+            background-color: blue;
+        }
+        .cg{
+            position: absolute;
+            top: 245px;
+            left: 122px;
+        }
+        .cb{
+            position: absolute;
+            top: 245px;
+            left: 275px;
+        }
+        .boy{
+            position: absolute;
+            top: 230px;
+            left: 300px;
+        }
+        .girl{
+            position: absolute;
+            top: 230px;
+            left: 100px;
+        }
+        .name{
+            position: absolute;
+            left: 120px;
+            top: 80px;
+        }
+        .phone{
+            position: absolute;
+            top: 150px;
+            left: 120px;
+        }
+        body{
+                background: linear-gradient(to left,#ff6600,#feae00);
+        }
+        .p1{
+            font-family: 'Courier New', Courier, monospace;
+            font-size: larger;
+            text-align: center;
+        }
+        .f{
+            background-color: white;
+            position: absolute;
+            top: 100px;
+            left: 425px;
+            height: 400px;
+            width: 400px;
+        }
+    </style>
+</body>
+</html>
